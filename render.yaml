@@ -3,6 +3,7 @@ services:
     name: backend-srv-gestion
     runtime: node
     plan: free
+    branch: srv-gestion
     rootDir: srv-gestion
     buildCommand: npm install
     startCommand: npm start
@@ -19,6 +20,7 @@ services:
     name: backend-srv-autenticacion
     runtime: node
     plan: free
+    branch: srv-autenticacion
     rootDir: srv-autenticacion
     buildCommand: npm install
     startCommand: npm start
@@ -61,6 +63,7 @@ services:
     name: backend-srv-reportes
     runtime: node
     plan: free
+    branch: srv-reportes
     rootDir: srv-reportes
     buildCommand: npm install
     startCommand: npm start
