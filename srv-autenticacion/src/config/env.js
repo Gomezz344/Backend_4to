@@ -18,5 +18,18 @@ module.exports = {
     privateKey: process.env.EMAILJS_PRIVATE_KEY
   },
   appBaseUrl: process.env.APP_BASE_URL || 'http://localhost:3001'
+  ,
+  appRedirectUrl: process.env.APP_REDIRECT_URL || 'http://localhost:3001/api/auth/oauth/resultado',
+  google: {
+    clientId: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    redirectUri: process.env.GOOGLE_REDIRECT_URI
+  },
+  facebook: {
+    clientId: process.env.FACEBOOK_CLIENT_ID,
+    clientSecret: process.env.FACEBOOK_CLIENT_SECRET,
+    redirectUri: process.env.FACEBOOK_REDIRECT_URI,
+    graphVersion: process.env.FACEBOOK_GRAPH_VERSION || 'v27.0'
+  }
 };
 

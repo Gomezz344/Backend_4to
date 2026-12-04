@@ -120,6 +120,105 @@ async function useVerification(id, cuentaId) {
   }
 }
 
+async function createOAuthState({ stateHash, proveedor, redirectUri, venceEn }) {
+  await pool.query(
+    'insert into authentication.oauth_state ' +
+    '(state_hash, proveedor, redirect_uri, vence_en) values ($1, $2, $3, $4)',
+    [stateHash, proveedor, redirectUri, venceEn]
+  );
+}
+
+async function consumeOAuthState(stateHash) {
+  const result = await pool.query(
+    'update authentication.oauth_state set usado_en = now() ' +
+    'where state_hash = $1 and usado_en is null and vence_en > now() ' +
+    'returning proveedor, redirect_uri',
+    [stateHash]
+  );
+  return result.rows[0] || null;
+}
+
+async function findIdentity(proveedor, proveedorUsuarioId) {
+  const result = await pool.query(
+    'select c.id, c.correo, c.nombre, c.correo_verificado, c.creado_en ' +
+    'from authentication.identidad_proveedor i ' +
+    'join authentication.cuenta c on c.id = i.cuenta_id ' +
+    'where i.proveedor = $1 and i.proveedor_usuario_id = $2',
+    [proveedor, proveedorUsuarioId]
+  );
+  return mapAccount(result.rows[0]);
+}
+
+async function createOAuthAccount({ correo, nombre, proveedor, proveedorUsuarioId }) {
+  const client = await pool.connect();
+  try {
+    await client.query('begin');
+    const accountResult = await client.query(
+      'insert into authentication.cuenta ' +
+      '(correo, nombre, password_hash, correo_verificado) values ($1, $2, null, true) ' +
+      'returning id, correo, nombre, correo_verificado, creado_en',
+      [correo, nombre]
+    );
+    const account = mapAccount(accountResult.rows[0]);
+    await client.query(
+      'insert into authentication.identidad_proveedor ' +
+      '(cuenta_id, proveedor, proveedor_usuario_id, correo_proveedor) ' +
+      'values ($1, $2, $3, $4)',
+      [account.id, proveedor, proveedorUsuarioId, correo]
+    );
+    await client.query('commit');
+    return account;
+  } catch (error) {
+    await client.query('rollback');
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+async function findOrCreateOAuthAccount({ correo, nombre, proveedor, proveedorUsuarioId }) {
+  const existingIdentity = await findIdentity(proveedor, proveedorUsuarioId);
+  if (existingIdentity) return existingIdentity;
+
+  const existingAccount = await findByEmail(correo);
+  if (existingAccount) {
+    await pool.query(
+      'insert into authentication.identidad_proveedor ' +
+      '(cuenta_id, proveedor, proveedor_usuario_id, correo_proveedor) ' +
+      'values ($1, $2, $3, $4) on conflict (proveedor, proveedor_usuario_id) do nothing',
+      [existingAccount.id, proveedor, proveedorUsuarioId, correo]
+    );
+    if (!existingAccount.correoVerificado || existingAccount.passwordHash) {
+      await pool.query(
+        'update authentication.cuenta set correo_verificado = true, password_hash = null, actualizado_en = now() ' +
+        'where id = $1',
+        [existingAccount.id]
+      );
+    }
+    return findById(existingAccount.id);
+  }
+
+  return createOAuthAccount({ correo, nombre, proveedor, proveedorUsuarioId });
+}
+
+async function createOAuthCode({ codeHash, cuentaId, venceEn }) {
+  await pool.query(
+    'insert into authentication.oauth_code (codigo_hash, cuenta_id, vence_en) ' +
+    'values ($1, $2, $3)',
+    [codeHash, cuentaId, venceEn]
+  );
+}
+
+async function consumeOAuthCode(codeHash) {
+  const result = await pool.query(
+    'update authentication.oauth_code set usado_en = now() ' +
+    'where codigo_hash = $1 and usado_en is null and vence_en > now() ' +
+    'returning cuenta_id',
+    [codeHash]
+  );
+  return result.rows[0] || null;
+}
+
 module.exports = {
   findByEmail,
   findById,
@@ -127,6 +226,11 @@ module.exports = {
   createVerification,
   findActiveVerification,
   incrementAttempts,
-  useVerification
+  useVerification,
+  createOAuthState,
+  consumeOAuthState,
+  findOrCreateOAuthAccount,
+  createOAuthCode,
+  consumeOAuthCode
 };
 

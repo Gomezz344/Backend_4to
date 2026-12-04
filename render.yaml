@@ -1,0 +1,77 @@
+services:
+  - type: web
+    name: backend-srv-gestion
+    runtime: node
+    plan: free
+    rootDir: srv-gestion
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ISSUER
+        value: backend-personal
+
+  - type: web
+    name: backend-srv-autenticacion
+    runtime: node
+    plan: free
+    rootDir: srv-autenticacion
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ISSUER
+        value: backend-personal
+      - key: JWT_EXPIRES_IN
+        value: 1h
+      - key: EMAILJS_SERVICE_ID
+        sync: false
+      - key: EMAILJS_TEMPLATE_ID
+        sync: false
+      - key: EMAILJS_PUBLIC_KEY
+        sync: false
+      - key: EMAILJS_PRIVATE_KEY
+        sync: false
+      - key: APP_REDIRECT_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: FACEBOOK_CLIENT_ID
+        sync: false
+      - key: FACEBOOK_CLIENT_SECRET
+        sync: false
+      - key: FACEBOOK_REDIRECT_URI
+        sync: false
+      - key: FACEBOOK_GRAPH_VERSION
+        value: v27.0
+
+  - type: web
+    name: backend-srv-reportes
+    runtime: node
+    plan: free
+    rootDir: srv-reportes
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ISSUER
+        value: backend-personal
+      - key: GESTION_URL
+        sync: false
+      - key: HTTP_TIMEOUT_MS
+        value: 90000
+
