@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, StyleSheet, Text, View } from 'react-native';
 
 import AppButton from '../components/AppButton';
 import InputField from '../components/InputField';
-import { authApi } from '../config/api';
+import { AUTH_URL, authApi } from '../config/api';
 
-export default function LoginScreen({ onLogin }) {
+export default function LoginScreen({ navigation, onLogin }) {
   const [correo, setCorreo] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -29,6 +29,10 @@ export default function LoginScreen({ onLogin }) {
     } finally {
       setLoading(false);
     }
+  }
+
+  function openProvider(provider) {
+    Linking.openURL(AUTH_URL + '/api/auth/' + provider);
   }
 
   return (
@@ -55,6 +59,13 @@ export default function LoginScreen({ onLogin }) {
         onPress={handleLogin}
         disabled={loading}
       />
+
+      <Text style={styles.or}>O continúa con</Text>
+      <AppButton title="Continuar con Google" onPress={() => openProvider('google')} />
+      <AppButton title="Continuar con Facebook" onPress={() => openProvider('facebook')} />
+
+      <Text style={styles.registerText}>¿No tienes una cuenta?</Text>
+      <AppButton title="Registrarme" onPress={() => navigation.navigate('Register')} />
     </View>
   );
 }
@@ -74,6 +85,16 @@ const styles = StyleSheet.create({
   subtitle: {
     color: '#536273',
     marginBottom: 24,
+  },
+  or: {
+    textAlign: 'center',
+    marginVertical: 12,
+    color: '#536273',
+  },
+  registerText: {
+    textAlign: 'center',
+    marginTop: 14,
+    color: '#536273',
   },
 });
 
