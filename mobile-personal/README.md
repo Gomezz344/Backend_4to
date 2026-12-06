@@ -22,3 +22,8 @@ Luego escanear el código QR con Expo Go. También se puede usar:
 
 Las URLs del backend están en src/config/api.js.
 
+El inicio de sesión con Google y Facebook vuelve a la aplicación mediante el
+enlace mobilepersonal://auth. Para probar ese retorno OAuth se necesita una
+build de desarrollo o una aplicación instalada; Expo Go puede ejecutar el
+login normal, pero no siempre registra esquemas personalizados.
+

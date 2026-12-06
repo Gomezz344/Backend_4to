@@ -43,7 +43,7 @@ services:
       - key: EMAILJS_PRIVATE_KEY
         sync: false
       - key: APP_REDIRECT_URL
-        sync: false
+        value: mobilepersonal://auth
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: GOOGLE_CLIENT_SECRET
