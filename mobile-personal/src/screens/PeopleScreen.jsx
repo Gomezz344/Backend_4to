@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
 import AppButton from '../components/AppButton';
@@ -9,6 +9,11 @@ import { authHeaders, gestionApi } from '../config/api';
 export default function PeopleScreen({ navigation, token }) {
   const [people, setPeople] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+
+  const handleSearch = useCallback((text) => {
+    setSearch(text);
+  }, []);
 
   const loadPeople = useCallback(async () => {
     try {
@@ -37,15 +42,26 @@ export default function PeopleScreen({ navigation, token }) {
     );
   }
 
+  const filteredPeople = people.filter((person) => {
+    const fullName = `${person.nombres} ${person.apellidos}`.toLowerCase();
+    return fullName.includes(search.toLowerCase());
+  });
+
   return (
     <View style={styles.container}>
       <AppButton title="Nueva persona" onPress={() => navigation.navigate('CreatePerson')} />
+      <TextInput
+        style={styles.search}
+        value={search}
+        onChangeText={handleSearch}
+        placeholder="Buscar persona por nombre"
+      />
       <FlatList
-        data={people}
+        data={filteredPeople}
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => <PersonCard person={item} />}
-        ListEmptyComponent={<Text>No hay personas registradas.</Text>}
-        contentContainerStyle={people.length === 0 ? styles.empty : undefined}
+        ListEmptyComponent={<Text>No se encontraron personas.</Text>}
+        contentContainerStyle={filteredPeople.length === 0 ? styles.empty : undefined}
       />
     </View>
   );
@@ -67,6 +83,15 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  search: {
+    height: 44,
+    marginBottom: 14,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: '#cbd5df',
+    borderRadius: 8,
+    backgroundColor: '#ffffff',
   },
 });
 
