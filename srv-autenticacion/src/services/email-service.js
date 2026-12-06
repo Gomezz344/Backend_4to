@@ -3,7 +3,7 @@ const env = require('../config/env');
 
 async function sendVerification({ correo, nombre, codigo, venceEn }) {
   const { serviceId, templateId, publicKey, privateKey } = env.emailjs;
-  if (!serviceId || !templateId || !publicKey) {
+  if (!serviceId || !templateId || !publicKey || !privateKey) {
     throw new Error('EmailJS no esta configurado');
   }
 

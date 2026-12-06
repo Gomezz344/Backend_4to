@@ -41,7 +41,17 @@ async function issueVerification(account) {
     });
     return true;
   } catch (error) {
-    console.error('No se pudo enviar el correo de verificacion:', error.message);
+    const details = {
+      message: error && error.message,
+      status: error && error.status,
+      text: error && error.text,
+      name: error && error.name
+    };
+
+    console.error(
+      'No se pudo enviar el correo de verificacion:',
+      JSON.stringify(details)
+    );
     return false;
   }
 }
