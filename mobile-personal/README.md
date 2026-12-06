@@ -25,3 +25,9 @@ Las URLs del backend están en src/config/api.js.
 El inicio de sesión con Google y Facebook vuelve a la página web mediante
 WEB_REDIRECT_URL. Para probarlo localmente, usa http://localhost:8081.
 
+## Despliegue web
+
+En Vercel usa mobile-personal como Root Directory, npm run build como Build
+Command y dist como Output Directory. Después de obtener la URL pública,
+configúrala en Render como WEB_REDIRECT_URL.
+

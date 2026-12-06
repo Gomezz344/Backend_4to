@@ -3,6 +3,9 @@
     "name": "mobile-personal",
     "slug": "mobile-personal",
     "scheme": "mobilepersonal",
+    "web": {
+      "output": "static"
+    },
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
