@@ -21,5 +21,9 @@ async function profile(req, res) {
   res.json(await service.profile(req.user.sub));
 }
 
-module.exports = { register, verify, resend, login, profile };
+async function accounts(req, res) {
+  res.json(await service.accounts());
+}
+
+module.exports = { register, verify, resend, login, profile, accounts };
 

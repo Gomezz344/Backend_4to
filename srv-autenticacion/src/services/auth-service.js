@@ -119,5 +119,9 @@ async function profile(id) {
   return account;
 }
 
-module.exports = { register, verify, resend, login, profile };
+async function accounts() {
+  return repository.findAllAccounts();
+}
+
+module.exports = { register, verify, resend, login, profile, accounts };
 

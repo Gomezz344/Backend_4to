@@ -12,6 +12,7 @@ router.get('/verificar', asyncHandler(controller.verify));
 router.post('/reenviar-verificacion', asyncHandler(controller.resend));
 router.post('/login', asyncHandler(controller.login));
 router.get('/perfil', auth, asyncHandler(controller.profile));
+router.get('/usuarios', auth, asyncHandler(controller.accounts));
 router.get('/google', asyncHandler(oauthController.startGoogle));
 router.get('/google/callback', asyncHandler(oauthController.callbackGoogle));
 router.get('/facebook', asyncHandler(oauthController.startFacebook));
