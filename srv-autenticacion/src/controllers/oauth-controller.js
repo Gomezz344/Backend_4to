@@ -1,4 +1,5 @@
 const oauthService = require('../services/oauth-service');
+const env = require('../config/env');
 
 async function startGoogle(req, res) {
   res.redirect(await oauthService.start('google'));
@@ -27,6 +28,12 @@ async function result(req, res) {
       detalles: []
     });
   }
+  if (env.webRedirectUrl) {
+    const redirect = new URL(env.webRedirectUrl);
+    redirect.searchParams.set('code', req.query.code);
+    return res.redirect(redirect.toString());
+  }
+
   return res.json({
     mensaje: 'OAuth completado. Envie este codigo a POST /api/auth/oauth/token.',
     codigo: req.query.code

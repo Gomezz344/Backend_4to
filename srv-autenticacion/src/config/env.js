@@ -19,7 +19,9 @@ module.exports = {
   },
   appBaseUrl: process.env.APP_BASE_URL || 'http://localhost:3001'
   ,
-  appRedirectUrl: process.env.APP_REDIRECT_URL || 'http://localhost:3001/api/auth/oauth/resultado',
+  appRedirectUrl: process.env.APP_REDIRECT_URL ||
+    'http://localhost:3001/api/auth/oauth/resultado',
+  webRedirectUrl: process.env.WEB_REDIRECT_URL || '',
   google: {
     clientId: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,

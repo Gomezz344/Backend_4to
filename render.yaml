@@ -43,7 +43,9 @@ services:
       - key: EMAILJS_PRIVATE_KEY
         sync: false
       - key: APP_REDIRECT_URL
-        value: mobilepersonal://auth
+        value: https://backend-srv-autenticacion.onrender.com/api/auth/oauth/resultado
+      - key: WEB_REDIRECT_URL
+        sync: false
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: GOOGLE_CLIENT_SECRET
