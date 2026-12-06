@@ -1,6 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-export default function PersonCard({ person }) {
+import AppButton from './AppButton';
+
+export default function PersonCard({ person, onEdit, onDelete }) {
   return (
     <View style={styles.card}>
       <Text style={styles.name}>
@@ -9,6 +11,10 @@ export default function PersonCard({ person }) {
       <Text>Ciudad: {person.ciudad}</Text>
       <Text>Edad: {person.edad} años</Text>
       <Text>Fecha de nacimiento: {person.fechaNacimiento}</Text>
+      <View style={styles.buttons}>
+        <AppButton title="Editar" onPress={() => onEdit(person)} />
+        <AppButton title="Eliminar" onPress={() => onDelete(person)} />
+      </View>
     </View>
   );
 }
@@ -26,6 +32,9 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '700',
     marginBottom: 5,
+  },
+  buttons: {
+    marginTop: 8,
   },
 });
 

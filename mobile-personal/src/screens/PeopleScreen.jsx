@@ -15,6 +15,30 @@ export default function PeopleScreen({ navigation, token }) {
     setSearch(text);
   }, []);
 
+  const handleEdit = useCallback((person) => {
+    navigation.navigate('CreatePerson', { person });
+  }, [navigation]);
+
+  const handleDelete = useCallback((person) => {
+    Alert.alert(
+      'Eliminar persona',
+      `¿Quieres eliminar a ${person.nombres} ${person.apellidos}?`,
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        { text: 'Eliminar', onPress: () => deletePerson(person.id) },
+      ]
+    );
+  }, [token]);
+
+  async function deletePerson(id) {
+    try {
+      await gestionApi.delete(`/api/usuarios/${id}`, authHeaders(token));
+      setPeople((currentPeople) => currentPeople.filter((person) => person.id !== id));
+    } catch (error) {
+      Alert.alert('Error', 'No se pudo eliminar la persona.');
+    }
+  }
+
   const loadPeople = useCallback(async () => {
     try {
       setLoading(true);
@@ -59,7 +83,9 @@ export default function PeopleScreen({ navigation, token }) {
       <FlatList
         data={filteredPeople}
         keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => <PersonCard person={item} />}
+        renderItem={({ item }) => (
+          <PersonCard person={item} onEdit={handleEdit} onDelete={handleDelete} />
+        )}
         ListEmptyComponent={<Text>No se encontraron personas.</Text>}
         contentContainerStyle={filteredPeople.length === 0 ? styles.empty : undefined}
       />

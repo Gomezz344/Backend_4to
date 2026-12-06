@@ -5,11 +5,13 @@ import AppButton from '../components/AppButton';
 import InputField from '../components/InputField';
 import { authHeaders, gestionApi } from '../config/api';
 
-export default function CreatePersonScreen({ navigation, token }) {
-  const [nombres, setNombres] = useState('');
-  const [apellidos, setApellidos] = useState('');
-  const [fechaNacimiento, setFechaNacimiento] = useState('');
-  const [ciudad, setCiudad] = useState('');
+export default function CreatePersonScreen({ navigation, route, token }) {
+  const person = route.params?.person;
+  const editing = Boolean(person);
+  const [nombres, setNombres] = useState(person?.nombres || '');
+  const [apellidos, setApellidos] = useState(person?.apellidos || '');
+  const [fechaNacimiento, setFechaNacimiento] = useState(person?.fechaNacimiento || '');
+  const [ciudad, setCiudad] = useState(person?.ciudad || '');
   const [loading, setLoading] = useState(false);
 
   async function handleSave() {
@@ -20,15 +22,16 @@ export default function CreatePersonScreen({ navigation, token }) {
 
     try {
       setLoading(true);
-      await gestionApi.post(
-        '/api/usuarios',
-        { nombres, apellidos, fechaNacimiento, ciudad },
-        authHeaders(token)
-      );
-      Alert.alert('Listo', 'La persona fue creada.');
+      const data = { nombres, apellidos, fechaNacimiento, ciudad };
+      if (editing) {
+        await gestionApi.put(`/api/usuarios/${person.id}`, data, authHeaders(token));
+      } else {
+        await gestionApi.post('/api/usuarios', data, authHeaders(token));
+      }
+      Alert.alert('Listo', editing ? 'La persona fue actualizada.' : 'La persona fue creada.');
       navigation.goBack();
     } catch (error) {
-      const message = error.response?.data?.error || 'No se pudo crear la persona.';
+      const message = error.response?.data?.error || 'No se pudo guardar la persona.';
       Alert.alert('Error', message);
     } finally {
       setLoading(false);
@@ -49,7 +52,7 @@ export default function CreatePersonScreen({ navigation, token }) {
 
       <View style={styles.button}>
         <AppButton
-          title={loading ? 'Guardando...' : 'Guardar persona'}
+          title={loading ? 'Guardando...' : editing ? 'Actualizar persona' : 'Guardar persona'}
           onPress={handleSave}
           disabled={loading}
         />
