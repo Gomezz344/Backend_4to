@@ -30,6 +30,14 @@ async function findById(id) {
   return mapAccount(result.rows[0]);
 }
 
+async function findAllAccounts() {
+  const result = await pool.query(
+    'select id, correo, nombre, correo_verificado, creado_en ' +
+    'from authentication.cuenta order by creado_en desc'
+  );
+  return result.rows.map(mapAccount);
+}
+
 async function createAccount({ correo, nombre, passwordHash }) {
   const client = await pool.connect();
   try {
@@ -222,6 +230,7 @@ async function consumeOAuthCode(codeHash) {
 module.exports = {
   findByEmail,
   findById,
+  findAllAccounts,
   createAccount,
   createVerification,
   findActiveVerification,
