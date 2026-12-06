@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 
 import AppButton from '../components/AppButton';
 import InputField from '../components/InputField';
@@ -10,10 +10,15 @@ export default function RegisterScreen({ navigation }) {
   const [correo, setCorreo] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
 
   async function handleRegister() {
+    setMessage('');
+    setErrorMessage('');
+
     if (!nombre || !correo || !password) {
-      Alert.alert('Datos incompletos', 'Completa todos los campos.');
+      setErrorMessage('Completa todos los campos.');
       return;
     }
 
@@ -24,11 +29,11 @@ export default function RegisterScreen({ navigation }) {
         correo,
         password,
       });
-      Alert.alert('Cuenta creada', 'Revisa tu correo y escribe el código recibido.');
+      setMessage('Cuenta creada. Revisa tu correo y escribe el código recibido.');
       navigation.navigate('VerifyEmail', { correo });
     } catch (error) {
       const message = error.response?.data?.error || 'No se pudo crear la cuenta.';
-      Alert.alert('Error de registro', message);
+      setErrorMessage(message);
     } finally {
       setLoading(false);
     }
@@ -50,6 +55,8 @@ export default function RegisterScreen({ navigation }) {
         placeholder="Mayúscula, minúscula y número"
         secureTextEntry
       />
+      {errorMessage ? <Text style={styles.error}>{errorMessage}</Text> : null}
+      {message ? <Text style={styles.success}>{message}</Text> : null}
       <AppButton
         title={loading ? 'Creando cuenta...' : 'Crear cuenta'}
         onPress={handleRegister}
@@ -65,6 +72,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
     backgroundColor: '#f3f6f9',
+  },
+  error: {
+    color: '#b42318',
+    marginBottom: 10,
+  },
+  success: {
+    color: '#067647',
+    marginBottom: 10,
   },
 });
 
