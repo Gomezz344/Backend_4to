@@ -9,6 +9,7 @@ import VerifyEmailScreen from './src/screens/VerifyEmailScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import PeopleScreen from './src/screens/PeopleScreen';
 import CreatePersonScreen from './src/screens/CreatePersonScreen';
+import UsersScreen from './src/screens/UsersScreen';
 import { authApi, authHeaders } from './src/config/api';
 
 const Stack = createNativeStackNavigator();
@@ -108,6 +109,9 @@ export default function App() {
             </Stack.Screen>
             <Stack.Screen name="CreatePerson" options={{ title: 'Nueva persona' }}>
               {(props) => <CreatePersonScreen {...props} token={token} />}
+            </Stack.Screen>
+            <Stack.Screen name="Users" options={{ title: 'Usuarios registrados' }}>
+              {(props) => <UsersScreen {...props} token={token} />}
             </Stack.Screen>
           </>
         )}
