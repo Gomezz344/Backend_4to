@@ -1,4 +1,5 @@
 import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
 import { Alert, Linking, Platform } from 'react-native';
@@ -13,6 +14,29 @@ import UsersScreen from './src/screens/UsersScreen';
 import { authApi, authHeaders } from './src/config/api';
 
 const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+
+function MainTabs({ token, userEmail, onLogout }) {
+  return (
+    <Tab.Navigator>
+      <Tab.Screen name="Inicio">
+        {(props) => (
+          <HomeScreen
+            {...props}
+            email={userEmail}
+            onLogout={onLogout}
+          />
+        )}
+      </Tab.Screen>
+      <Tab.Screen name="Personas">
+        {(props) => <PeopleScreen {...props} token={token} />}
+      </Tab.Screen>
+      <Tab.Screen name="Usuarios">
+        {(props) => <UsersScreen {...props} token={token} />}
+      </Tab.Screen>
+    </Tab.Navigator>
+  );
+}
 
 export default function App() {
   const [token, setToken] = useState('');
@@ -95,23 +119,18 @@ export default function App() {
           </>
         ) : (
           <>
-            <Stack.Screen name="Home" options={{ title: 'Personal' }}>
+            <Stack.Screen name="MainTabs" options={{ headerShown: false }}>
               {(props) => (
-                <HomeScreen
+                <MainTabs
                   {...props}
-                  email={userEmail}
+                  token={token}
+                  userEmail={userEmail}
                   onLogout={handleLogout}
                 />
               )}
             </Stack.Screen>
-            <Stack.Screen name="People" options={{ title: 'Personas' }}>
-              {(props) => <PeopleScreen {...props} token={token} />}
-            </Stack.Screen>
             <Stack.Screen name="CreatePerson" options={{ title: 'Nueva persona' }}>
               {(props) => <CreatePersonScreen {...props} token={token} />}
-            </Stack.Screen>
-            <Stack.Screen name="Users" options={{ title: 'Usuarios registrados' }}>
-              {(props) => <UsersScreen {...props} token={token} />}
             </Stack.Screen>
           </>
         )}

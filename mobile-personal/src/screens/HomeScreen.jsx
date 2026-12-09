@@ -8,9 +8,6 @@ export default function HomeScreen({ navigation, email, onLogout }) {
       <Text style={styles.title}>Bienvenido</Text>
       <Text style={styles.email}>{email}</Text>
 
-      <AppButton title="Ver personas" onPress={() => navigation.navigate('People')} />
-      <AppButton title="Crear persona" onPress={() => navigation.navigate('CreatePerson')} />
-      <AppButton title="Ver usuarios registrados" onPress={() => navigation.navigate('Users')} />
       <AppButton title="Cerrar sesión" onPress={onLogout} />
     </View>
   );
