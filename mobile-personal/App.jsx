@@ -11,6 +11,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import PeopleScreen from './src/screens/PeopleScreen';
 import CreatePersonScreen from './src/screens/CreatePersonScreen';
 import UsersScreen from './src/screens/UsersScreen';
+import ReportsScreen from './src/screens/ReportsScreen';
 import { authApi, authHeaders } from './src/config/api';
 
 const Stack = createNativeStackNavigator();
@@ -33,6 +34,9 @@ function MainTabs({ token, userEmail, onLogout }) {
       </Tab.Screen>
       <Tab.Screen name="Usuarios">
         {(props) => <UsersScreen {...props} token={token} />}
+      </Tab.Screen>
+      <Tab.Screen name="Reportes">
+        {(props) => <ReportsScreen {...props} token={token} />}
       </Tab.Screen>
     </Tab.Navigator>
   );
