@@ -9,12 +9,16 @@ function findNetwork(networks, names) {
   return networks.find((network) => names.includes(network.nombre.toLowerCase()));
 }
 
+function formatDate(value) {
+  return value ? String(value).slice(0, 10) : '';
+}
+
 export default function CreatePersonScreen({ navigation, route, token }) {
   const person = route.params?.person;
   const editing = Boolean(person);
   const [nombres, setNombres] = useState(person?.nombres || '');
   const [apellidos, setApellidos] = useState(person?.apellidos || '');
-  const [fechaNacimiento, setFechaNacimiento] = useState(person?.fechaNacimiento || '');
+  const [fechaNacimiento, setFechaNacimiento] = useState(formatDate(person?.fechaNacimiento));
   const [ciudad, setCiudad] = useState(person?.ciudad || '');
   const [xUrl, setXUrl] = useState('');
   const [instagramUrl, setInstagramUrl] = useState('');
@@ -62,6 +66,7 @@ export default function CreatePersonScreen({ navigation, route, token }) {
             authHeaders(token)
           );
           const currentProfiles = detailResponse.data.perfilesSociales || [];
+          setFechaNacimiento(formatDate(detailResponse.data.fechaNacimiento));
           setProfiles(currentProfiles);
           setXUrl(getProfileUrl(currentProfiles, xNetwork.id));
           setInstagramUrl(getProfileUrl(currentProfiles, instagramNetwork.id));

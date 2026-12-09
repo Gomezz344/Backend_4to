@@ -11,6 +11,16 @@ export default function PersonCard({ person, onEdit, onDelete }) {
       <Text>Ciudad: {person.ciudad}</Text>
       <Text>Edad: {person.edad} años</Text>
       <Text>Fecha de nacimiento: {person.fechaNacimiento}</Text>
+      <Text style={styles.socialTitle}>Redes sociales</Text>
+      {person.perfilesSociales && person.perfilesSociales.length > 0 ? (
+        person.perfilesSociales.map((profile) => (
+          <Text key={profile.redSocialId} style={styles.socialLink}>
+            {profile.redSocial}: {profile.urlPerfil}
+          </Text>
+        ))
+      ) : (
+        <Text style={styles.noSocial}>Sin redes sociales</Text>
+      )}
       <View style={styles.buttons}>
         <AppButton title="Editar" onPress={() => onEdit(person)} />
         <AppButton title="Eliminar" onPress={() => onDelete(person)} secondary />
@@ -40,6 +50,19 @@ const styles = StyleSheet.create({
   },
   buttons: {
     marginTop: 8,
+  },
+  socialTitle: {
+    color: '#344054',
+    fontWeight: '700',
+    marginTop: 12,
+  },
+  socialLink: {
+    color: '#2563eb',
+    marginTop: 4,
+  },
+  noSocial: {
+    color: '#98a2b3',
+    marginTop: 4,
   },
 });
 

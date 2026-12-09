@@ -43,7 +43,20 @@ export default function PeopleScreen({ navigation, token }) {
     try {
       setLoading(true);
       const response = await gestionApi.get('/api/usuarios', authHeaders(token));
-      setPeople(response.data);
+      const detailedPeople = await Promise.all(
+        response.data.map(async (person) => {
+          try {
+            const detailResponse = await gestionApi.get(
+              `/api/usuarios/${person.id}`,
+              authHeaders(token)
+            );
+            return detailResponse.data;
+          } catch (error) {
+            return person;
+          }
+        })
+      );
+      setPeople(detailedPeople);
     } catch (error) {
       Alert.alert('Error', 'No se pudieron cargar las personas.');
     } finally {
