@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 16,
-    backgroundColor: '#f3f6f9',
+    backgroundColor: '#f5f7fb',
   },
   center: {
     flex: 1,
@@ -116,7 +116,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderWidth: 1,
     borderColor: '#cbd5df',
-    borderRadius: 8,
+    borderRadius: 12,
+    borderColor: '#d0d5dd',
     backgroundColor: '#ffffff',
   },
 });

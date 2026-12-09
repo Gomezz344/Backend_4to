@@ -101,18 +101,21 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   card: {
-    padding: 16,
+    padding: 18,
     marginBottom: 12,
-    borderRadius: 8,
+    borderRadius: 16,
     backgroundColor: '#ffffff',
+    borderWidth: 1,
+    borderColor: '#e7eaf0',
   },
   name: {
+    color: '#172033',
     fontSize: 18,
     fontWeight: '700',
   },
   email: {
     marginTop: 6,
-    color: '#536273',
+    color: '#667085',
   },
   status: {
     marginTop: 8,

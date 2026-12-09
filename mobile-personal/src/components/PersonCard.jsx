@@ -13,7 +13,7 @@ export default function PersonCard({ person, onEdit, onDelete }) {
       <Text>Fecha de nacimiento: {person.fechaNacimiento}</Text>
       <View style={styles.buttons}>
         <AppButton title="Editar" onPress={() => onEdit(person)} />
-        <AppButton title="Eliminar" onPress={() => onDelete(person)} />
+        <AppButton title="Eliminar" onPress={() => onDelete(person)} secondary />
       </View>
     </View>
   );
@@ -21,15 +21,20 @@ export default function PersonCard({ person, onEdit, onDelete }) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 14,
-    marginBottom: 10,
+    backgroundColor: '#ffffff',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#e0e5ea',
+    borderColor: '#e7eaf0',
+    shadowColor: '#172033',
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
   },
   name: {
-    fontSize: 17,
+    color: '#172033',
+    fontSize: 18,
     fontWeight: '700',
     marginBottom: 5,
   },

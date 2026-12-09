@@ -15,6 +15,7 @@ export default function InputField({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
+        placeholderTextColor="#98a2b3"
         secureTextEntry={secureTextEntry}
         autoCapitalize="none"
       />
@@ -24,18 +25,21 @@ export default function InputField({
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 12,
+    marginBottom: 15,
   },
   label: {
-    marginBottom: 5,
-    fontWeight: '600',
+    color: '#344054',
+    fontSize: 14,
+    fontWeight: '700',
+    marginBottom: 7,
   },
   input: {
+    minHeight: 48,
     borderWidth: 1,
-    borderColor: '#b8c2cc',
-    borderRadius: 6,
-    padding: 11,
-    backgroundColor: '#fff',
+    borderColor: '#d0d5dd',
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    backgroundColor: '#ffffff',
+    color: '#172033',
   },
 });
-
