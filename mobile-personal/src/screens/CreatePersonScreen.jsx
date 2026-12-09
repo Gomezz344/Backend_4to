@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import AppButton from '../components/AppButton';
 import InputField from '../components/InputField';
@@ -22,6 +22,8 @@ export default function CreatePersonScreen({ navigation, route, token }) {
   const [profiles, setProfiles] = useState([]);
   const [loading, setLoading] = useState(false);
   const [socialLoading, setSocialLoading] = useState(true);
+  const [socialError, setSocialError] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     async function loadSocialData() {
@@ -65,7 +67,7 @@ export default function CreatePersonScreen({ navigation, route, token }) {
           setInstagramUrl(getProfileUrl(currentProfiles, instagramNetwork.id));
         }
       } catch (error) {
-        Alert.alert('Redes sociales', 'No se pudieron cargar las redes sociales.');
+        setSocialError('No se pudieron cargar las redes sociales. Puedes guardar los datos basicos.');
       } finally {
         setSocialLoading(false);
       }
@@ -115,13 +117,15 @@ export default function CreatePersonScreen({ navigation, route, token }) {
   }
 
   async function handleSave() {
+    setErrorMessage('');
+
     if (!nombres || !apellidos || !fechaNacimiento || !ciudad) {
-      Alert.alert('Datos incompletos', 'Completa todos los campos.');
+      setErrorMessage('Completa todos los campos principales.');
       return;
     }
 
     if (socialLoading) {
-      Alert.alert('Espera un momento', 'Estamos preparando las redes sociales.');
+      setErrorMessage('Espera un momento mientras cargamos las redes sociales.');
       return;
     }
 
@@ -144,11 +148,10 @@ export default function CreatePersonScreen({ navigation, route, token }) {
       await saveProfile(networkIds.x, xUrl, usuarioId);
       await saveProfile(networkIds.instagram, instagramUrl, usuarioId);
 
-      Alert.alert('Listo', editing ? 'Persona actualizada.' : 'Persona creada.');
       navigation.goBack();
     } catch (error) {
       const message = error.response?.data?.error || error.message || 'No se pudo guardar la persona.';
-      Alert.alert('Error', message);
+      setErrorMessage(message);
     } finally {
       setLoading(false);
     }
@@ -158,6 +161,8 @@ export default function CreatePersonScreen({ navigation, route, token }) {
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.heading}>{editing ? 'Editar persona' : 'Nueva persona'}</Text>
       <Text style={styles.description}>Actualiza los datos principales y sus perfiles.</Text>
+      {socialError ? <Text style={styles.warning}>{socialError}</Text> : null}
+      {errorMessage ? <Text style={styles.error}>{errorMessage}</Text> : null}
 
       <InputField label="Nombres" value={nombres} onChangeText={setNombres} />
       <InputField label="Apellidos" value={apellidos} onChangeText={setApellidos} />
@@ -185,7 +190,15 @@ export default function CreatePersonScreen({ navigation, route, token }) {
 
       <View style={styles.button}>
         <AppButton
-          title={loading ? 'Guardando...' : editing ? 'Actualizar persona' : 'Guardar persona'}
+          title={
+            socialLoading
+              ? 'Cargando redes...'
+              : loading
+                ? 'Guardando...'
+                : editing
+                  ? 'Actualizar persona'
+                  : 'Guardar persona'
+          }
           onPress={handleSave}
           disabled={loading || socialLoading}
         />
@@ -219,5 +232,13 @@ const styles = StyleSheet.create({
   },
   button: {
     marginTop: 12,
+  },
+  warning: {
+    marginBottom: 12,
+    color: '#9a6700',
+  },
+  error: {
+    marginBottom: 12,
+    color: '#b42318',
   },
 });
