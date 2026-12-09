@@ -16,7 +16,7 @@ export const gestionApi = axios.create({
 
 export const reportesApi = axios.create({
   baseURL: REPORTES_URL,
-  timeout: 30000,
+  timeout: 120000,
 });
 
 export function authHeaders(token) {

@@ -48,6 +48,11 @@ export default function ReportsScreen({ token }) {
       <Text style={styles.description}>
         Genera un PDF con las personas registradas.
       </Text>
+      {loading ? (
+        <Text style={styles.info}>
+          El servidor puede tardar unos segundos en despertar.
+        </Text>
+      ) : null}
       {message ? <Text style={styles.success}>{message}</Text> : null}
       {errorMessage ? <Text style={styles.error}>{errorMessage}</Text> : null}
       <AppButton
@@ -82,5 +87,9 @@ const styles = StyleSheet.create({
   error: {
     marginBottom: 12,
     color: '#b42318',
+  },
+  info: {
+    marginBottom: 12,
+    color: '#536273',
   },
 });
