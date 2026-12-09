@@ -36,7 +36,11 @@ export default function ReportsScreen({ token }) {
 
       setMessage('Reporte descargado correctamente.');
     } catch (error) {
-      setErrorMessage('No se pudo generar el reporte.');
+      if (error.code === 'ECONNABORTED') {
+        setErrorMessage('El servicio de reportes tardo demasiado en responder.');
+      } else {
+        setErrorMessage('No se pudo generar el reporte.');
+      }
     } finally {
       setLoading(false);
     }
