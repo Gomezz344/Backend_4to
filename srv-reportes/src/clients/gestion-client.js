@@ -1,9 +1,9 @@
 const env = require('../config/env');
 const HttpError = require('../utils/http-error');
 
-async function request(path, token) {
+async function request(path, token, timeoutMs = env.httpTimeoutMs) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), env.httpTimeoutMs);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(env.gestionUrl + path, {
       headers: { authorization: 'Bearer ' + token },
@@ -34,7 +34,15 @@ async function request(path, token) {
 async function getPersonas(token) {
   const rows = await request('/api/usuarios', token);
   if (!Array.isArray(rows)) throw new HttpError(502, 'Respuesta invalida de srv-gestion');
-  return Promise.all(rows.map((row) => request('/api/usuarios/' + row.id, token)));
+
+  return Promise.all(rows.map(async (row) => {
+    try {
+      return await request('/api/usuarios/' + row.id, token, 15000);
+    } catch (error) {
+      console.error('No se pudo cargar el detalle de la persona ' + row.id + ':', error.message);
+      return row;
+    }
+  }));
 }
 
 module.exports = { getPersonas };
