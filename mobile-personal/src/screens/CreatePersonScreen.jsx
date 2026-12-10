@@ -22,6 +22,9 @@ export default function CreatePersonScreen({ navigation, route, token }) {
   const [ciudad, setCiudad] = useState(person?.ciudad || '');
   const [xUrl, setXUrl] = useState('');
   const [instagramUrl, setInstagramUrl] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [phoneType, setPhoneType] = useState('Celular');
+  const [phoneId, setPhoneId] = useState(null);
   const [networkIds, setNetworkIds] = useState({ x: null, instagram: null });
   const [profiles, setProfiles] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -66,8 +69,14 @@ export default function CreatePersonScreen({ navigation, route, token }) {
             authHeaders(token)
           );
           const currentProfiles = detailResponse.data.perfilesSociales || [];
+          const currentPhones = detailResponse.data.telefonos || [];
           setFechaNacimiento(formatDate(detailResponse.data.fechaNacimiento));
           setProfiles(currentProfiles);
+          if (currentPhones.length > 0) {
+            setPhoneId(currentPhones[0].id);
+            setPhoneNumber(currentPhones[0].numero);
+            setPhoneType(currentPhones[0].tipo);
+          }
           setXUrl(getProfileUrl(currentProfiles, xNetwork.id));
           setInstagramUrl(getProfileUrl(currentProfiles, instagramNetwork.id));
         }
@@ -121,6 +130,34 @@ export default function CreatePersonScreen({ navigation, route, token }) {
     }
   }
 
+  async function savePhone(usuarioId) {
+    const cleanNumber = phoneNumber.trim();
+
+    if (!cleanNumber) {
+      if (phoneId) {
+        await gestionApi.delete(`/api/telefonos/${phoneId}`, authHeaders(token));
+      }
+      return;
+    }
+
+    if (!/^\+?\d{7,15}$/.test(cleanNumber)) {
+      throw new Error('El telefono debe tener entre 7 y 15 digitos.');
+    }
+
+    const data = {
+      usuarioId,
+      numero: cleanNumber,
+      tipo: phoneType,
+      activo: true,
+    };
+
+    if (phoneId) {
+      await gestionApi.put(`/api/telefonos/${phoneId}`, data, authHeaders(token));
+    } else {
+      await gestionApi.post('/api/telefonos', data, authHeaders(token));
+    }
+  }
+
   async function handleSave() {
     setErrorMessage('');
 
@@ -150,6 +187,7 @@ export default function CreatePersonScreen({ navigation, route, token }) {
       }
 
       const usuarioId = response.data.id;
+      await savePhone(usuarioId);
       await saveProfile(networkIds.x, xUrl, usuarioId);
       await saveProfile(networkIds.instagram, instagramUrl, usuarioId);
 
@@ -178,6 +216,20 @@ export default function CreatePersonScreen({ navigation, route, token }) {
         placeholder="YYYY-MM-DD"
       />
       <InputField label="Ciudad" value={ciudad} onChangeText={setCiudad} />
+
+      <Text style={styles.sectionTitle}>Telefono</Text>
+      <InputField
+        label="Numero"
+        value={phoneNumber}
+        onChangeText={setPhoneNumber}
+        placeholder="+573001234567"
+      />
+      <InputField
+        label="Tipo"
+        value={phoneType}
+        onChangeText={setPhoneType}
+        placeholder="Celular, Fijo, Trabajo u Otro"
+      />
 
       <Text style={styles.sectionTitle}>Redes sociales</Text>
       <InputField

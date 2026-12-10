@@ -11,6 +11,16 @@ export default function PersonCard({ person, onEdit, onDelete }) {
       <Text>Ciudad: {person.ciudad}</Text>
       <Text>Edad: {person.edad} años</Text>
       <Text>Fecha de nacimiento: {person.fechaNacimiento}</Text>
+      <Text style={styles.socialTitle}>Telefonos</Text>
+      {person.telefonos && person.telefonos.length > 0 ? (
+        person.telefonos.map((phone) => (
+          <Text key={phone.id} style={styles.phoneText}>
+            {phone.numero} ({phone.tipo})
+          </Text>
+        ))
+      ) : (
+        <Text style={styles.noSocial}>Sin telefonos</Text>
+      )}
       <Text style={styles.socialTitle}>Redes sociales</Text>
       {person.perfilesSociales && person.perfilesSociales.length > 0 ? (
         person.perfilesSociales.map((profile) => (
@@ -58,6 +68,10 @@ const styles = StyleSheet.create({
   },
   socialLink: {
     color: '#2563eb',
+    marginTop: 4,
+  },
+  phoneText: {
+    color: '#475467',
     marginTop: 4,
   },
   noSocial: {
