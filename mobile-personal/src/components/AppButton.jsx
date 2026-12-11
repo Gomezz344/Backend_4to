@@ -19,26 +19,26 @@ export default function AppButton({ title, onPress, disabled = false, secondary 
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 46,
+    minHeight: 42,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 12,
-    paddingHorizontal: 18,
-    marginVertical: 6,
+    borderRadius: 6,
+    paddingHorizontal: 14,
+    marginVertical: 5,
   },
   primary: {
     backgroundColor: '#2563eb',
   },
   secondary: {
-    backgroundColor: '#e8eefc',
+    backgroundColor: '#eeeeee',
   },
   text: {
     color: '#ffffff',
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 14,
+    fontWeight: '600',
   },
   secondaryText: {
-    color: '#1d4ed8',
+    color: '#333333',
   },
   pressed: {
     opacity: 0.78,

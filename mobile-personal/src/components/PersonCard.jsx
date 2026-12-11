@@ -42,20 +42,16 @@ export default function PersonCard({ person, onEdit, onDelete }) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#ffffff',
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 12,
+    borderRadius: 8,
+    padding: 14,
+    marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#e7eaf0',
-    shadowColor: '#172033',
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
+    borderColor: '#dddddd',
   },
   name: {
     color: '#172033',
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 17,
+    fontWeight: '600',
     marginBottom: 5,
   },
   buttons: {

@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 16,
-    backgroundColor: '#f5f7fb',
+    backgroundColor: '#f4f4f4',
   },
   center: {
     flex: 1,

@@ -25,21 +25,21 @@ export default function InputField({
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 15,
+    marginBottom: 12,
   },
   label: {
-    color: '#344054',
+    color: '#333333',
     fontSize: 14,
-    fontWeight: '700',
-    marginBottom: 7,
+    fontWeight: '600',
+    marginBottom: 5,
   },
   input: {
-    minHeight: 48,
+    minHeight: 44,
     borderWidth: 1,
     borderColor: '#d0d5dd',
-    borderRadius: 12,
-    paddingHorizontal: 14,
+    borderRadius: 6,
+    paddingHorizontal: 10,
     backgroundColor: '#ffffff',
-    color: '#172033',
+    color: '#222222',
   },
 });
