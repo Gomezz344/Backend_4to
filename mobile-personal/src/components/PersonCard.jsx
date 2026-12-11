@@ -9,7 +9,6 @@ export default function PersonCard({ person, onEdit, onDelete }) {
         {person.nombres} {person.apellidos}
       </Text>
       <Text>Ciudad: {person.ciudad}</Text>
-      <Text>Edad: {person.edad} años</Text>
       <Text>Fecha de nacimiento: {person.fechaNacimiento}</Text>
       <Text style={styles.socialTitle}>Telefonos</Text>
       {person.telefonos && person.telefonos.length > 0 ? (
