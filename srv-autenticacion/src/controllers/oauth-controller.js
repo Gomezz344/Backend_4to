@@ -2,7 +2,7 @@ const oauthService = require('../services/oauth-service');
 const env = require('../config/env');
 
 async function startGoogle(req, res) {
-  res.redirect(await oauthService.start('google'));
+  res.redirect(await oauthService.start('google', req.query.redirect_uri));
 }
 
 async function callbackGoogle(req, res) {
