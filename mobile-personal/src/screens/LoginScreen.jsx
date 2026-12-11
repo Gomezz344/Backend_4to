@@ -31,8 +31,9 @@ export default function LoginScreen({ navigation, onLogin }) {
     }
   }
 
-  function openProvider(provider) {
-    Linking.openURL(AUTH_URL + '/api/auth/' + provider);
+  function openGoogle() {
+    const redirectUri = encodeURIComponent('mobilepersonal://auth');
+    Linking.openURL(AUTH_URL + '/api/auth/google?redirect_uri=' + redirectUri);
   }
 
   return (
@@ -61,8 +62,7 @@ export default function LoginScreen({ navigation, onLogin }) {
       />
 
       <Text style={styles.or}>O continúa con</Text>
-      <AppButton title="Continuar con Google" onPress={() => openProvider('google')} />
-      <AppButton title="Continuar con Facebook" onPress={() => openProvider('facebook')} />
+      <AppButton title="Continuar con Google" onPress={openGoogle} />
 
       <Text style={styles.registerText}>¿No tienes una cuenta?</Text>
       <AppButton title="Registrarme" onPress={() => navigation.navigate('Register')} />

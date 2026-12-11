@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import * as FileSystem from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
 
 import AppButton from '../components/AppButton';
-import { authHeaders, reportesApi } from '../config/api';
+import { REPORTES_URL, authHeaders, reportesApi } from '../config/api';
 
 export default function ReportsScreen({ token }) {
   const [loading, setLoading] = useState(false);
@@ -15,24 +17,42 @@ export default function ReportsScreen({ token }) {
     setErrorMessage('');
 
     try {
-      const response = await reportesApi.get(
-        '/api/reportes/personas',
-        {
-          ...authHeaders(token),
-          responseType: 'blob',
+      if (Platform.OS === 'web') {
+        const response = await reportesApi.get(
+          '/api/reportes/personas',
+          {
+            ...authHeaders(token),
+            responseType: 'blob',
+          }
+        );
+
+        const pdfBlob = new Blob([response.data], { type: 'application/pdf' });
+        const pdfUrl = URL.createObjectURL(pdfBlob);
+        const link = document.createElement('a');
+
+        link.href = pdfUrl;
+        link.download = 'reporte_personas.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(pdfUrl);
+      } else {
+        const fileUri = FileSystem.documentDirectory + 'reporte_personas.pdf';
+        const result = await FileSystem.downloadAsync(
+          REPORTES_URL + '/api/reportes/personas',
+          fileUri,
+          authHeaders(token)
+        );
+
+        if (await Sharing.isAvailableAsync()) {
+          await Sharing.shareAsync(result.uri, {
+            mimeType: 'application/pdf',
+            dialogTitle: 'Compartir reporte PDF',
+          });
+        } else {
+          setMessage('Reporte guardado en el almacenamiento de la aplicacion.');
         }
-      );
-
-      const pdfBlob = new Blob([response.data], { type: 'application/pdf' });
-      const pdfUrl = URL.createObjectURL(pdfBlob);
-      const link = document.createElement('a');
-
-      link.href = pdfUrl;
-      link.download = 'reporte_personas.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(pdfUrl);
+      }
 
       setMessage('Reporte descargado correctamente.');
     } catch (error) {
