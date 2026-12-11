@@ -23,14 +23,20 @@ function getStrategy(provider) {
   return strategy;
 }
 
-async function start(provider) {
+async function start(provider, returnUri) {
   const strategy = getStrategy(provider);
+  const finalRedirect = returnUri || env.appRedirectUrl;
+
+  if (finalRedirect !== env.appRedirectUrl && finalRedirect !== 'mobilepersonal://auth') {
+    throw new HttpError(400, 'Redireccion OAuth no permitida');
+  }
+
   const state = randomValue();
   const authorization = strategy.authorizationUrl(state);
   await repository.createOAuthState({
     stateHash: hash(state),
     proveedor: provider,
-    redirectUri: provider === 'google' ? env.google.redirectUri : env.facebook.redirectUri,
+    redirectUri: finalRedirect,
     venceEn: new Date(Date.now() + 10 * 60 * 1000)
   });
   return authorization;
@@ -58,7 +64,7 @@ async function callback(provider, query) {
     venceEn: new Date(Date.now() + 5 * 60 * 1000)
   });
 
-  const redirect = new URL(env.appRedirectUrl);
+  const redirect = new URL(state.redirect_uri || env.appRedirectUrl);
   redirect.searchParams.set('code', code);
   return redirect.toString();
 }
